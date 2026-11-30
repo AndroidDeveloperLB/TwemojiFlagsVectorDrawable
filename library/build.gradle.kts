@@ -1,20 +1,29 @@
+import com.android.build.api.dsl.LibraryExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.kotlin.dsl.configure
 
 plugins {
     id("com.android.library")
     id("maven-publish")
 }
 
-android {
+configure<LibraryExtension> {
     namespace = "com.lb.twemoji_flags_vectordrawable"
-    compileSdk = 37
-
-    defaultConfig {
-        minSdk = 23
-        consumerProguardFiles("consumer-rules.pro")
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
+    defaultConfig {
+        minSdk = 24
+        consumerProguardFiles("consumer-rules.pro")
+    }
+    lint {
+        targetSdk = 37
+    }
     sourceSets {
         getByName("main") {
             res.directories.add("src/main/res")
