@@ -43,7 +43,7 @@ configure<ApplicationExtension>  {
 }
 
 dependencies {
-    implementation("com.github.AndroidDeveloperLB:CommonUtils:53")
+    implementation("com.github.AndroidDeveloperLB:CommonUtils:54")
     implementation(project(":library"))
     implementation("com.google.android.material:material:1.14.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.2")
