@@ -1,6 +1,5 @@
 <resources>
-    <!-- Use dummy references or just an empty public to suggest hiding others -->
-    <!-- Android doesn't allow fully hiding R.drawable, but public.xml marks others as private -->
-    <item name="twemoji_flag_dummy_boolean" type="bool">true</item>
-    <public name="twemoji_flag_dummy_boolean" type="bool" />
+    <!-- Have all resources to be hidden from auto-complete
+     https://developer.android.com/studio/projects/android-library#PrivateResources-->
+    <public />
 </resources>
